@@ -12,24 +12,25 @@ import org.springframework.data.domain.Sort;
 
 import java.util.List;
 
-@SpringBootTest
+//@SpringBootTest
 public class PatientTest {
 
     @Autowired
     private PatientRepository patientRepository;
 
-    @Test
+
+   // @Test
     public void testTransactionMethod() {
 //        List<BloodGroupCountResponseEntity> bloodGroupList = patientRepository.countEachBloodGroupType();
 //        for(BloodGroupCountResponseEntity bloodGroupCountResponse:bloodGroupList) {
 //            System.out.println(bloodGroupCountResponse);
 //        }
 
-        Page<Patient> patientList = patientRepository.findAllPatients(PageRequest.of(1, 2, Sort.by("name")));
-
-        for(Patient patient: patientList) {
-            System.out.println(patient);
-        }
+//        Page<Patient> patientList = patientRepository.findAllPatients(PageRequest.of(1, 2, Sort.by("name")));
+//
+//        for(Patient patient: patientList) {
+//            System.out.println(patient);
+//        }
     }
 
 

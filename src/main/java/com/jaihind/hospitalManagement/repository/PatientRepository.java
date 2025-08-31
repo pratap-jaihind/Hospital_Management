@@ -25,19 +25,20 @@ public interface PatientRepository extends JpaRepository<Patient,Long> {
     List<Patient> findByNameContainingOrderByIdDesc(String query);
 
     //Writing your own query in Jpa
-    @Query("SELECT p FROM Patient p where p.bloodGroup = ?1")
+    //@Query("SELECT p FROM Patient p where p.bloodGroup = ?1")
     List<Patient> findByBloodGroup(@Param("bloodGroup") BloodGroupType bloodGroup);
 
 
-    @Query("select new com.jaihind.hospitalManagement.dto.BloodGroupCountResponseEntity(p.bloodGroup"+"Count(p)) from Patient p group by p.bloodGroup")
+    @Query("SELECT new com.jaihind.hospitalManagement.dto.BloodGroupCountResponseEntity(p.bloodGroup, COUNT(p)) " +
+            "FROM Patient p GROUP BY p.bloodGroup")
     List<BloodGroupCountResponseEntity> countEachBloodGroupType();
 
     //It will not go into the Hibernate to convert in into SQL query
-    @Query(value = "select * from patient", nativeQuery = true)
-    Page<Patient> findAllPatients(Pageable pageable);
+    //@Query(value = "select * from patient", nativeQuery = true)
+    Page<Patient> findAll(Pageable pageable);
 
-    @Transactional
-    @Modifying
-    @Query("UPDATE Patient p SET p.name = :name where p.id = :id")
-    int updateNameWithId(@Param("name") String name, @Param("id") Long id);
+//    @Transactional
+//    @Modifying
+//    @Query("UPDATE Patient p SET p.name = :name where p.id = :id")
+//    int updateNameWithId(@Param("name") String name, @Param("id") Long id);
 }

@@ -2,17 +2,18 @@ package com.jaihind.hospitalManagement.entity;
 
 import com.jaihind.hospitalManagement.entity.type.BloodGroupType;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Getter
 @Setter
 @AllArgsConstructor
+@NoArgsConstructor
 @Table(
         name = "patient",
         uniqueConstraints = {
@@ -43,5 +44,14 @@ public class Patient {
     @CreationTimestamp
     @Column(updatable = false)
     private LocalDate createdAt;
+
+    // Owning Side
+    @OneToOne(cascade = {CascadeType.MERGE,CascadeType.PERSIST})
+    @JoinColumn(name = "patient_insurance_id")
+    private Insurance insurance;
+
+    @OneToMany(mappedBy = "patient")
+    @ToString.Exclude
+    private List<Appointment> appointments = new ArrayList<>();
 
 }
